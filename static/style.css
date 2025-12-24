@@ -1,39 +1,43 @@
 :root {
-    /* Color Palette - Midnight Winter (Original) */
-    --bg-gradient: linear-gradient(to bottom, #0f2027, #203a43, #2c5364); /* Deep Blue/Black */
-    --tree-color: #116d2b; /* Classic Green */
+    /* Color Palette - Midnight Winter */
+    --bg-gradient: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+    --tree-color: #116d2b;
     --trunk-color: #5d4037;
-    --scroll-outer: #8b7d6b; /* Leather/Brown */
-    --scroll-inner: #f4e4bc; /* Light Parchment */
+    --scroll-outer: #8b7d6b;
+    --scroll-inner: #f4e4bc;
     --text-title: #ffffff;
-    --bulb-1: #ff0000; /* Red */
-    --bulb-2: #ffd700; /* Gold */
-    --bulb-3: #00f7ff; /* Cyan */
+    --bulb-1: #ff0000;
+    --bulb-2: #ffd700;
+    --bulb-3: #00f7ff;
 }
 
 body {
     background: var(--bg-gradient);
-    height: 100vh;
+    min-height: 100vh; /* Allows scrolling */
+    height: auto;
     margin: 0;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-family: 'Lora', serif; /* Readable Body Font */
-    overflow: hidden;
+    font-family: 'Lora', serif;
+    overflow-y: auto; /* Enables vertical scroll */
+    overflow-x: hidden;
+    padding-bottom: 50px; /* Space for mobile scroll */
 }
 
 .main-container {
     text-align: center;
     position: relative;
     z-index: 10;
+    padding-top: 20px;
 }
 
 .title {
     color: var(--text-title);
-    font-family: 'Playfair Display', serif; /* Elegant Title Font */
+    font-family: 'Playfair Display', serif;
     font-size: 3.5rem;
     text-shadow: 0 0 10px #fdbb2d;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     letter-spacing: 2px;
     animation: fadeIn 2s ease-in;
 }
@@ -43,8 +47,9 @@ body {
     position: relative;
     width: 200px;
     height: 250px;
-    margin: 0 auto 40px auto;
+    margin: 0 auto 10px auto;
     animation: popUp 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 2;
 }
 
 .tree-layer {
@@ -98,6 +103,45 @@ body {
 .gold { background: var(--bulb-2); box-shadow: 0 0 5px var(--bulb-2); animation-delay: 0.5s; }
 .blue { background: var(--bulb-3); box-shadow: 0 0 5px var(--bulb-3); animation-delay: 0.8s; }
 
+/* --- GIFT BOXES --- */
+.gifts-container {
+    position: relative;
+    width: 240px;
+    height: 50px;
+    margin: 0 auto 30px auto;
+    z-index: 1;
+}
+
+.gift {
+    position: absolute;
+    bottom: 0;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+    transform: scale(0) translateY(20px);
+    opacity: 0;
+    animation: popGift 0.8s cubic-bezier(0.25, 1.5, 0.5, 1) forwards;
+}
+
+.gift::before { content: ''; position: absolute; width: 20%; height: 100%; left: 40%; }
+.gift::after { content: ''; position: absolute; width: 100%; height: 20%; top: 40%; }
+
+.gift-left {
+    width: 40px; height: 40px; left: 40px;
+    background: #c62828; animation-delay: 0.8s; z-index: 2;
+}
+.gift-left::before, .gift-left::after { background: #ffeb3b; }
+
+.gift-right {
+    width: 50px; height: 35px; right: 40px;
+    background: #1565c0; animation-delay: 1.2s; z-index: 1;
+}
+.gift-right::before, .gift-right::after { background: #e0e0e0; }
+
+.gift-center {
+    width: 30px; height: 30px; left: calc(50% - 15px); bottom: -5px;
+    background: #f57f17; animation-delay: 1.0s; z-index: 3;
+}
+.gift-center::before, .gift-center::after { background: #d32f2f; }
+
 /* --- SCROLL STYLES --- */
 .scroll-wrapper {
     width: 300px;
@@ -105,11 +149,10 @@ body {
     cursor: pointer;
     position: relative;
     transition: transform 0.3s;
+    z-index: 10;
 }
 
-.scroll-wrapper:hover {
-    transform: scale(1.02);
-}
+.scroll-wrapper:hover { transform: scale(1.02); }
 
 .scroll-top, .scroll-bottom {
     height: 30px;
@@ -136,7 +179,7 @@ body {
 .scroll-content {
     padding: 25px;
     color: #4a3b2a;
-    font-family: 'Lora', serif; /* Readable Text Font */
+    font-family: 'Lora', serif;
     text-align: center;
     opacity: 0;
     transition: opacity 1s ease-in;
@@ -171,42 +214,22 @@ body {
 }
 
 /* --- STATE: OPEN --- */
-.scroll-wrapper.open .scroll-body {
-    height: 320px;
-}
-
-.scroll-wrapper.open .scroll-content {
-    opacity: 1;
-    transition-delay: 0.5s;
-}
-
-.scroll-wrapper.open .click-hint {
-    display: none;
-}
+.scroll-wrapper.open .scroll-body { height: 350px; } /* Increased height slightly for new text */
+.scroll-wrapper.open .scroll-content { opacity: 1; transition-delay: 0.5s; }
+.scroll-wrapper.open .click-hint { display: none; }
 
 /* --- ANIMATIONS --- */
-@keyframes flicker {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(0.8); }
-}
+@keyframes flicker { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+@keyframes glow { from { text-shadow: 0 0 10px gold; } to { text-shadow: 0 0 20px gold, 0 0 30px orange; } }
+@keyframes popUp { 0% { transform: scale(0) translateY(50px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+@keyframes popGift { 0% { transform: scale(0) translateY(20px); opacity: 0;} 100% { transform: scale(1) translateY(0); opacity: 1;} }
+@keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-@keyframes glow {
-    from { text-shadow: 0 0 10px gold; }
-    to { text-shadow: 0 0 20px gold, 0 0 30px orange; }
-}
-
-@keyframes popUp {
-    0% { transform: scale(0) translateY(50px); opacity: 0; }
-    100% { transform: scale(1) translateY(0); opacity: 1; }
-}
-
-@keyframes pulse {
-    0% { opacity: 0.5; }
-    50% { opacity: 1; }
-    100% { opacity: 0.5; }
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+    body {
+        align-items: flex-start; /* Fixes content cutting off on small screens */
+        padding-top: 40px;
+    }
 }
