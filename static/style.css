@@ -13,16 +13,16 @@
 
 body {
     background: var(--bg-gradient);
-    min-height: 100vh; /* Allows scrolling */
+    min-height: 100vh;
     height: auto;
     margin: 0;
     display: flex;
     justify-content: center;
     align-items: center;
     font-family: 'Lora', serif;
-    overflow-y: auto; /* Enables vertical scroll */
+    overflow-y: auto; /* Page scrolling */
     overflow-x: hidden;
-    padding-bottom: 50px; /* Space for mobile scroll */
+    padding-bottom: 50px;
 }
 
 .main-container {
@@ -144,7 +144,8 @@ body {
 
 /* --- SCROLL STYLES --- */
 .scroll-wrapper {
-    width: 300px;
+    width: 300px; /* Base width */
+    max-width: 90vw; /* Ensure it fits on small mobile screens */
     margin: 0 auto;
     cursor: pointer;
     position: relative;
@@ -169,11 +170,26 @@ body {
     width: 90%;
     margin: 0 auto;
     height: 0;
-    overflow: hidden;
+    
+    /* Important: Keep hidden while animating */
+    overflow: hidden; 
+    
     transition: height 1.5s cubic-bezier(0.25, 1, 0.5, 1);
     box-shadow: 0 0 15px rgba(0,0,0,0.5);
     border-left: 2px solid #8b7d6b;
     border-right: 2px solid #8b7d6b;
+}
+
+/* Custom Scrollbar Styling (So it looks nice on parchment) */
+.scroll-body::-webkit-scrollbar {
+    width: 6px;
+}
+.scroll-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+.scroll-body::-webkit-scrollbar-thumb {
+    background-color: #8b7d6b; /* Brown parchment color */
+    border-radius: 10px;
 }
 
 .scroll-content {
@@ -214,7 +230,13 @@ body {
 }
 
 /* --- STATE: OPEN --- */
-.scroll-wrapper.open .scroll-body { height: 350px; } /* Increased height slightly for new text */
+.scroll-wrapper.open .scroll-body { 
+    height: 350px; 
+    /* THIS ENABLES SCROLLING INSIDE THE PARCHMENT */
+    overflow-y: auto; 
+    -webkit-overflow-scrolling: touch; /* Smooth scroll for iPhone */
+}
+
 .scroll-wrapper.open .scroll-content { opacity: 1; transition-delay: 0.5s; }
 .scroll-wrapper.open .click-hint { display: none; }
 
@@ -229,7 +251,7 @@ body {
 /* Mobile Adjustments */
 @media (max-width: 600px) {
     body {
-        align-items: flex-start; /* Fixes content cutting off on small screens */
+        align-items: flex-start;
         padding-top: 40px;
     }
 }
